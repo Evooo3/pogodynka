@@ -1,0 +1,20 @@
+<pre>
+{%- autoescape false -%}
+{
+    "country":"{{- country -}}",
+    "city":"{{ city }}",
+    "measurements":{
+    {%- for m in measurements -%}
+        "{{- m.id -}}":{
+            "date": "{{- m.date|date('Y-m-d') -}}",
+            "celsius":{{- m.temperature }},
+            "farenheit":{{- m.getFarenheit() -}},
+            "wind_speed":{{- m.windSpeed -}},
+            "humidity":{{- m.humidity -}},
+            "pressure":{{- m.pressure -}}
+        }
+    {%- endfor -%}
+    }
+}
+{% endautoescape %}
+</pre>

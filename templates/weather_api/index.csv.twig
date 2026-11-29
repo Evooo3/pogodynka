@@ -1,0 +1,13 @@
+<pre>
+country,city,date,celsius,farenheit,wind_speed,humidity,pressure
+{% for m in measurements %}
+{{- country -}},
+{{- city -}},
+{{- m.date|date('Y-m-d') -}},
+{{- m.temperature -}},
+{{- m.getFarenheit() -}},
+{{- m.windSpeed -}},
+{{- m.humidity -}},
+{{- m.pressure -}}
+{% endfor %}
+</prev>
